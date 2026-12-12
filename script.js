@@ -101,6 +101,12 @@ function moveSnake() {
     if (head.x === food.x && head.y === food.y) {
         score += 10;
         scoreElement.textContent = score;
+        if (score > highScore) {
+        highScore = score;
+        highScoreElement.textContent = highScore;
+        // Simpan rekor baru secara permanen ke browser
+        localStorage.setItem("snakeHighScore", highScore);
+        }
         spawnFood();
     } else {
         snake.pop();
@@ -215,3 +221,9 @@ restartBtn.addEventListener("click", () => {
 });
 
 initGame();
+
+const highScoreElement = document.getElementById("highScore");
+
+// Ambil rekor lama dari memori browser (jika belum pernah main, nilainya 0)
+let highScore = localStorage.getItem("snakeHighScore") || 0;
+highScoreElement.textContent = highScore;
